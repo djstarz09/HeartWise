@@ -1,9 +1,28 @@
-node_modules
-dist
+
+# Environment files and secrets
 .env
 .env.*
 !.env.example
-.venv
-__pycache__
+.env.local
+.env.production
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
 *.pyc
-backend/models/*.joblib
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
