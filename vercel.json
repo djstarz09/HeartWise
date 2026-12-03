@@ -1,8 +1,29 @@
+
 {
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "web": {
+      "root": "app",
+      "framework": "vite"
+    },
+    "api": {
+      "root": ".",
+      "entrypoint": "api/index.py",
+      "framework": "fastapi"
+    }
+  },
   "rewrites": [
-    {"source": "/api/(.*)", "destination": "/api/index.py"},
-    {"source": "/(.*)", "destination": "/index.html"}
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    }
   ]
 }
