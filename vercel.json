@@ -9,7 +9,11 @@
     "api": {
       "root": ".",
       "entrypoint": "api/index.py",
-      "framework": "fastapi"
+      "framework": "fastapi",
+      "installCommand": "pip install -r api/requirements.txt",
+      "includeFiles": [
+        "backend/models/**"
+      ]
     }
   },
   "rewrites": [

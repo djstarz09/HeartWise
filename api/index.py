@@ -135,22 +135,22 @@ def make_pdf(report: dict) -> BytesIO:
     return buffer
 
 
-@app.get("/health")
+@app.get("/api/health")
 def health():
     return {"status": "ok", "model_file_present": MODEL_PATH.exists(), "scaler_file_present": SCALER_PATH.exists(), "model_file": MODEL_PATH.name, "scaler_file": SCALER_PATH.name}
 
-@app.post("/predict")
+@app.post("/api/predict")
 def predict(payload: PredictionRequest):
     return calculate_prediction(payload.features)
 
-@app.post("/report/pdf")
+@app.post("/api/report/pdf")
 def download_report(payload: PredictionRequest):
     report = calculate_prediction(payload.features)
     pdf = make_pdf(report)
     filename = "HeartWise_Prediction_Report.pdf"
     return StreamingResponse(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{filename}"'})
 
-@app.post("/report/email")
+@app.post("/api/report/email")
 def email_report(payload: EmailReportRequest):
     report = calculate_prediction(payload.features)
     pdf = make_pdf(report)
