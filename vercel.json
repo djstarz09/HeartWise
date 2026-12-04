@@ -4,13 +4,18 @@
   "services": {
     "web": {
       "root": "app",
-      "framework": "vite"
+      "framework": "vite",
+      "rewrites": [
+        {
+          "source": "/(.*)",
+          "destination": "/index.html"
+        }
+      ]
     },
     "api": {
       "root": ".",
       "entrypoint": "api/index.py",
       "framework": "fastapi",
-      "installCommand": "pip install -r api/requirements.txt",
       "includeFiles": [
         "backend/models/**"
       ]
