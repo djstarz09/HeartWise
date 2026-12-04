@@ -15,10 +15,7 @@
     "api": {
       "root": ".",
       "entrypoint": "api/index.py",
-      "framework": "fastapi",
-      "includeFiles": [
-        "backend/models/**"
-      ]
+      "framework": "fastapi"
     }
   },
   "rewrites": [
